@@ -39,20 +39,7 @@ html = @render @article begin
         @p &quot;Article footer with &quot; @a {href = &quot;/more&quot;} &quot;related links&quot;
     end
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;article&gt;
-  &lt;header&gt;
-    &lt;h1&gt;Article Title&lt;/h1&gt;
-    &lt;p
-      class&#61;&quot;meta&quot;&gt;Published on &lt;time datetime&#61;&quot;2024-01-01&quot;&gt;January 1, 2024&lt;/time&gt;&lt;/p&gt;
-  &lt;/header&gt;
-  &lt;section&gt;
-    &lt;p&gt;First paragraph of content...&lt;/p&gt;
-    &lt;figure&gt;&lt;img src&#61;&quot;/image.jpg&quot; alt&#61;&quot;Description&quot;&gt;&lt;figcaption&gt;Image caption&lt;/figcaption&gt;&lt;/figure&gt;
-  &lt;/section&gt;
-  &lt;footer&gt;
-    &lt;p&gt;Article footer with &lt;a href&#61;&quot;/more&quot;&gt;related links&lt;/a&gt;&lt;/p&gt;
-  &lt;/footer&gt;
-&lt;/article&gt;</code></pre>
+<pre><code class="language-html">&lt;article&gt;&lt;header&gt;&lt;h1&gt;Article Title&lt;/h1&gt;&lt;p class&#61;&quot;meta&quot;&gt;Published on &lt;time datetime&#61;&quot;2024-01-01&quot;&gt;January 1, 2024&lt;/time&gt;&lt;/p&gt;&lt;/header&gt;&lt;section&gt;&lt;p&gt;First paragraph of content...&lt;/p&gt;&lt;figure&gt;&lt;img src&#61;&quot;/image.jpg&quot; alt&#61;&quot;Description&quot;&gt;&lt;figcaption&gt;Image caption&lt;/figcaption&gt;&lt;/figure&gt;&lt;/section&gt;&lt;footer&gt;&lt;p&gt;Article footer with &lt;a href&#61;&quot;/more&quot;&gt;related links&lt;/a&gt;&lt;/p&gt;&lt;/footer&gt;&lt;/article&gt;</code></pre>
 <hr />
 </div><h2 id="Attribute-Syntax"><a class="docs-heading-anchor" href="#Attribute-Syntax">Attribute Syntax</a><a id="Attribute-Syntax-1"></a><a class="docs-heading-anchor-permalink" href="#Attribute-Syntax" title="Permalink"></a></h2><h3 id="Basic-Attributes"><a class="docs-heading-anchor" href="#Basic-Attributes">Basic Attributes</a><a id="Basic-Attributes-1"></a><a class="docs-heading-anchor-permalink" href="#Basic-Attributes" title="Permalink"></a></h3><p>Attributes are specified using <code>{}</code> with key-value pairs:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -88,8 +75,7 @@ html = @render @div {&quot;x-data&quot; := &quot;{ open: false }&quot;} begin
     @button {&quot;@click&quot; := &quot;open = !open&quot;} &quot;Toggle&quot;
     @div {&quot;x-show&quot; := &quot;open&quot;} &quot;Hidden content&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div
-  x-data&#61;&quot;&#123; open: false &#125;&quot;&gt;&lt;button @click&#61;&quot;open &#61; &#33;open&quot;&gt;Toggle&lt;/button&gt;&lt;div x-show&#61;&quot;open&quot;&gt;Hidden content&lt;/div&gt;&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div x-data&#61;&quot;&#123; open: false &#125;&quot;&gt;&lt;button @click&#61;&quot;open &#61; &#33;open&quot;&gt;Toggle&lt;/button&gt;&lt;div x-show&#61;&quot;open&quot;&gt;Hidden content&lt;/div&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -100,8 +86,7 @@ html = @render @button {
     &quot;hx-target&quot; := &quot;#result&quot;,
     &quot;hx-swap&quot; := &quot;innerHTML&quot;
 } &quot;Click me&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;button hx-post&#61;&quot;/api/click&quot; hx-target&#61;&quot;#result&quot;
-  hx-swap&#61;&quot;innerHTML&quot;&gt;Click me&lt;/button&gt;</code></pre>
+<pre><code class="language-html">&lt;button hx-post&#61;&quot;/api/click&quot; hx-target&#61;&quot;#result&quot; hx-swap&#61;&quot;innerHTML&quot;&gt;Click me&lt;/button&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -112,8 +97,7 @@ html = @render @div {
     &quot;data-role&quot; := &quot;admin&quot;,
     &quot;aria-label&quot; := &quot;User profile&quot;
 } &quot;Content&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div data-user-id&#61;&quot;123&quot; data-role&#61;&quot;admin&quot;
-  aria-label&#61;&quot;User profile&quot;&gt;Content&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div data-user-id&#61;&quot;123&quot; data-role&#61;&quot;admin&quot; aria-label&#61;&quot;User profile&quot;&gt;Content&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Attribute-Value-Types"><a class="docs-heading-anchor" href="#Attribute-Value-Types">Attribute Value Types</a><a id="Attribute-Value-Types-1"></a><a class="docs-heading-anchor-permalink" href="#Attribute-Value-Types" title="Permalink"></a></h3><h4 id="Strings"><a class="docs-heading-anchor" href="#Strings">Strings</a><a id="Strings-1"></a><a class="docs-heading-anchor-permalink" href="#Strings" title="Permalink"></a></h4><pre><code class="language-julia hljs">@div {class = &quot;container&quot;, id = &quot;main&quot;}</code></pre><h4 id="Numbers"><a class="docs-heading-anchor" href="#Numbers">Numbers</a><a id="Numbers-1"></a><a class="docs-heading-anchor-permalink" href="#Numbers" title="Permalink"></a></h4><p>Numbers are automatically converted to strings:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -270,13 +254,7 @@ html = @render @sl_card begin
         @sl_button {variant = &quot;primary&quot;} &quot;Save&quot;
     end
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;sl-card&gt;
-  &lt;div slot&#61;&quot;header&quot;&gt;Card Title&lt;/div&gt;
-  &lt;p&gt;Card content&lt;/p&gt;
-  &lt;div slot&#61;&quot;footer&quot;&gt;
-    &lt;sl-button variant&#61;&quot;primary&quot;&gt;Save&lt;/sl-button&gt;
-  &lt;/div&gt;
-&lt;/sl-card&gt;</code></pre>
+<pre><code class="language-html">&lt;sl-card&gt;&lt;div slot&#61;&quot;header&quot;&gt;Card Title&lt;/div&gt;&lt;p&gt;Card content&lt;/p&gt;&lt;div slot&#61;&quot;footer&quot;&gt;&lt;sl-button variant&#61;&quot;primary&quot;&gt;Save&lt;/sl-button&gt;&lt;/div&gt;&lt;/sl-card&gt;</code></pre>
 <hr />
 </div><h2 id="Special-Elements"><a class="docs-heading-anchor" href="#Special-Elements">Special Elements</a><a id="Special-Elements-1"></a><a class="docs-heading-anchor-permalink" href="#Special-Elements" title="Permalink"></a></h2><h3 id="Void-Elements"><a class="docs-heading-anchor" href="#Void-Elements">Void Elements</a><a id="Void-Elements-1"></a><a class="docs-heading-anchor-permalink" href="#Void-Elements" title="Permalink"></a></h3><p>Self-closing elements work automatically:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -307,25 +285,18 @@ html = @render @div begin
         }
     &quot;&quot;&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;script type&#61;&quot;text/javascript&quot;&gt;
-  console.log&#40;&quot;This is preserved as-is&quot;&#41;;
-  const data &#61; &#123; value: 123 &#125;;
-  if &#40;data.value &gt; 100 &amp;&amp; data.value &lt; 200&#41; ready&#40;&#41;;
-  &lt;/script&gt;
-  &lt;style&gt;
-  .custom-class &#123;
-    color: blue;
-    font-size: 16px;
-  &#125;
-  &lt;/style&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;script type&#61;&quot;text/javascript&quot;&gt;    console.log&#40;&quot;This is preserved as-is&quot;&#41;;
+    const data &#61; &#123; value: 123 &#125;;
+    if &#40;data.value &gt; 100 &amp;&amp; data.value &lt; 200&#41; &#123; ready&#40;&#41;; &#125;
+&lt;/script&gt;&lt;style&gt;    .custom-class &#123;
+        color: blue;
+        font-size: 16px;
+    &#125;
+&lt;/style&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><p>A browser decodes no entity inside a script or a style, so <code>&amp;lt;</code> there is the five characters it spells rather than a <code>&lt;</code>. Children of these two elements are written without entity escaping for that reason, literal and interpolated alike, and what cannot appear in them is whatever would take the parser back out of the element. In a style that is only its own end tag, <code>&lt;/style</code>; in a script, <code>&lt;/script</code> and <code>&lt;!--</code>, since a comment puts the parser in a state where the element&#39;s own <code>&lt;/script&gt;</code> no longer ends it. Both are written with a backslash after the <code>&lt;</code>, which JavaScript reads as the sequence itself inside a string. An end tag for any other element is left alone, since the parser reads the name after the <code>&lt;/</code> and hands the characters back as text unless they name the element that is open:</p><pre><code class="language-julia hljs">comment = &quot;&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;&quot;
 html = @render @script &quot;var comment = \&quot;$comment\&quot;;&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;script&gt;
-var comment &#61; &quot;&lt;\/script&gt;&lt;img src&#61;x onerror&#61;alert&#40;1&#41;&gt;&quot;;
-&lt;/script&gt;</code></pre>
+<pre><code class="language-html">&lt;script&gt;var comment &#61; &quot;&lt;\/script&gt;&lt;img src&#61;x onerror&#61;alert&#40;1&#41;&gt;&quot;;&lt;/script&gt;</code></pre>
 <hr />
 </div><p>Whatever a <code>@script</code> or a <code>@style</code> writes directly is that element&#39;s raw text: literal children, interpolated values, <code>@text</code>, and content passed into a slot the element renders. A component can therefore take a script body from its caller and have it come out as JavaScript:</p><pre><code class="language-julia hljs">@component function inline_script()
     @script @__slot__
@@ -334,20 +305,15 @@ end
 @deftag macro inline_script end
 
 html = @render @inline_script &quot;if (a &lt; b &amp;&amp; c) { ready(); }&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;script&gt;
-if &#40;a &lt; b &amp;&amp; c&#41; ready&#40;&#41;;
-&lt;/script&gt;</code></pre>
+<pre><code class="language-html">&lt;script&gt;if &#40;a &lt; b &amp;&amp; c&#41; &#123; ready&#40;&#41;; &#125;&lt;/script&gt;</code></pre>
 <hr />
 </div><p>The innermost element is what decides, so an element nested inside a script or a style starts markup again and its own children are escaped. That is what a template script needs. A <code>&lt;script type=&quot;text/template&quot;&gt;</code> block holds markup rather than a program: the page reads it back out and parses it as HTML, and the parse decodes any entity in it, so a value that reached the block from a user has to be escaped for that later parse or it becomes markup in the page the template is expanded into.</p><pre><code class="language-julia hljs">user_input = &quot;&lt;img src=x onerror=alert(1)&gt;&quot;
 html = @render @script {type = &quot;text/template&quot;} @div $user_input</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;script
-  type&#61;&quot;text/template&quot;&gt;&lt;div&gt;&amp;lt;img src&#61;x onerror&#61;alert&#40;1&#41;&amp;gt;&lt;/div&gt;&lt;/script&gt;</code></pre>
+<pre><code class="language-html">&lt;script type&#61;&quot;text/template&quot;&gt;&lt;div&gt;&amp;lt;img src&#61;x onerror&#61;alert&#40;1&#41;&amp;gt;&lt;/div&gt;&lt;/script&gt;</code></pre>
 <hr />
 </div><p>The nested element&#39;s own tags reach the page as they were written, so the block is still markup when the page parses it back.</p><p>A <a href="../api/#HypertextTemplates.SafeString"><code>SafeString</code></a> written in a script or a style is not escaped either, and the same sequences are neutralised in it. Trusted JSON assembled from a user&#39;s data can carry a <code>&lt;/script</code>, and that would end the element and leave the rest of the value as markup. <code>&lt;\/</code> is what JavaScript reads as <code>&lt;/</code> inside a string and is a valid JSON string escape, so what the script runs and what it parses are unchanged. The comment opener is the exception: <code>&lt;\!--</code> is not a JSON escape, so a value carrying one will not parse back.</p><pre><code class="language-julia hljs">payload = SafeString(&quot;{\&quot;bio\&quot;: \&quot;&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;\&quot;}&quot;)
 html = @render @script &quot;var data = &quot; $payload &quot;;&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;script&gt;
-var data &#61; &#123; &quot;bio&quot;: &quot;&lt;\/script&gt;&lt;img src&#61;x onerror&#61;alert&#40;1&#41;&gt;&quot; &#125;;
-&lt;/script&gt;</code></pre>
+<pre><code class="language-html">&lt;script&gt;var data &#61; &#123;&quot;bio&quot;: &quot;&lt;\/script&gt;&lt;img src&#61;x onerror&#61;alert&#40;1&#41;&gt;&quot;&#125;;&lt;/script&gt;</code></pre>
 <hr />
 </div><p><code>@&lt;</code> given a variable is the one place the element is not known while the macro expands. Which element it renders only arrives with the render, so its children are escaped the way every other element&#39;s are.</p><h3 id="SVG-Elements"><a class="docs-heading-anchor" href="#SVG-Elements">SVG Elements</a><a id="SVG-Elements-1"></a><a class="docs-heading-anchor-permalink" href="#SVG-Elements" title="Permalink"></a></h3><p>SVG tags are not part of <code>Elements</code>. Define the ones you use with <code>@element</code> and they behave like any other element:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -367,11 +333,7 @@ html = @render @svg {width = &quot;100&quot;, height = &quot;100&quot;, viewBox 
     @rect {x = &quot;10&quot;, y = &quot;10&quot;, width = &quot;30&quot;, height = &quot;30&quot;, fill = &quot;red&quot;}
     @path {d = &quot;M 10 10 L 90 90&quot;, stroke = &quot;black&quot;, &quot;stroke-width&quot; := &quot;2&quot;}
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;svg width&#61;&quot;100&quot; height&#61;&quot;100&quot; viewBox&#61;&quot;0 0 100 100&quot;&gt;
-  &lt;circle cx&#61;&quot;50&quot; cy&#61;&quot;50&quot; r&#61;&quot;40&quot; fill&#61;&quot;blue&quot;&gt;&lt;/circle&gt;
-  &lt;rect x&#61;&quot;10&quot; y&#61;&quot;10&quot; width&#61;&quot;30&quot; height&#61;&quot;30&quot; fill&#61;&quot;red&quot;&gt;&lt;/rect&gt;
-  &lt;path d&#61;&quot;M 10 10 L 90 90&quot; stroke&#61;&quot;black&quot; stroke-width&#61;&quot;2&quot;&gt;&lt;/path&gt;
-&lt;/svg&gt;</code></pre>
+<pre><code class="language-html">&lt;svg width&#61;&quot;100&quot; height&#61;&quot;100&quot; viewBox&#61;&quot;0 0 100 100&quot;&gt;&lt;circle cx&#61;&quot;50&quot; cy&#61;&quot;50&quot; r&#61;&quot;40&quot; fill&#61;&quot;blue&quot;&gt;&lt;/circle&gt;&lt;rect x&#61;&quot;10&quot; y&#61;&quot;10&quot; width&#61;&quot;30&quot; height&#61;&quot;30&quot; fill&#61;&quot;red&quot;&gt;&lt;/rect&gt;&lt;path d&#61;&quot;M 10 10 L 90 90&quot; stroke&#61;&quot;black&quot; stroke-width&#61;&quot;2&quot;&gt;&lt;/path&gt;&lt;/svg&gt;</code></pre>
 <hr />
 </div><h2 id="Escaping-and-Security"><a class="docs-heading-anchor" href="#Escaping-and-Security">Escaping and Security</a><a id="Escaping-and-Security-1"></a><a class="docs-heading-anchor-permalink" href="#Escaping-and-Security" title="Permalink"></a></h2><h3 id="Automatic-Escaping"><a class="docs-heading-anchor" href="#Automatic-Escaping">Automatic Escaping</a><a id="Automatic-Escaping-1"></a><a class="docs-heading-anchor-permalink" href="#Automatic-Escaping" title="Permalink"></a></h3><p>Attribute values from variables are automatically escaped:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -442,12 +404,7 @@ html = @render @accessible_modal {open = true} begin
     title := &quot;Important Dialog&quot;
     @p &quot;This is the modal content.&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div role&#61;&quot;dialog&quot; aria-modal&#61;&quot;true&quot; aria-labelledby&#61;&quot;modal-title&quot;&gt;
-  &lt;h2 id&#61;&quot;modal-title&quot;&gt;Important Dialog&lt;/h2&gt;
-  &lt;div&gt;
-    &lt;p&gt;This is the modal content.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div role&#61;&quot;dialog&quot; aria-modal&#61;&quot;true&quot; aria-labelledby&#61;&quot;modal-title&quot;&gt;&lt;h2 id&#61;&quot;modal-title&quot;&gt;Important Dialog&lt;/h2&gt;&lt;div&gt;&lt;p&gt;This is the modal content.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Style-Objects"><a class="docs-heading-anchor" href="#Style-Objects">Style Objects</a><a id="Style-Objects-1"></a><a class="docs-heading-anchor-permalink" href="#Style-Objects" title="Permalink"></a></h3><p>Building inline styles:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -469,8 +426,7 @@ html = @render @div {
         border_radius = &quot;0.5rem&quot;
     )
 } &quot;Styled div&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div
-  style&#61;&quot;background-color: blue; padding: 1rem; border-radius: 0.5rem&quot;&gt;Styled div&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div style&#61;&quot;background-color: blue; padding: 1rem; border-radius: 0.5rem&quot;&gt;Styled div&lt;/div&gt;</code></pre>
 <hr />
 </div><h2 id="Best-Practices"><a class="docs-heading-anchor" href="#Best-Practices">Best Practices</a><a id="Best-Practices-1"></a><a class="docs-heading-anchor-permalink" href="#Best-Practices" title="Permalink"></a></h2><h3 id="1.-Use-Semantic-HTML"><a class="docs-heading-anchor" href="#1.-Use-Semantic-HTML">1. Use Semantic HTML</a><a id="1.-Use-Semantic-HTML-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Use-Semantic-HTML" title="Permalink"></a></h3><p>Choose elements that convey meaning:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -482,12 +438,7 @@ html = @render @nav begin
         @li @a {href = &quot;/about&quot;} &quot;About&quot;
     end
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;nav&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;a href&#61;&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href&#61;&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/nav&gt;</code></pre>
+<pre><code class="language-html">&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a href&#61;&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href&#61;&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Article with semantic structure
 html2 = @render @article begin
@@ -495,15 +446,7 @@ html2 = @render @article begin
     @section @p &quot;Content...&quot;
     @footer @button {type = &quot;submit&quot;} &quot;Submit&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;article&gt;
-  &lt;header&gt;
-    &lt;h1&gt;Article Title&lt;/h1&gt;
-  &lt;/header&gt;
-  &lt;section&gt;
-    &lt;p&gt;Content...&lt;/p&gt;
-  &lt;/section&gt;
-  &lt;footer&gt;&lt;button type&#61;&quot;submit&quot;&gt;Submit&lt;/button&gt;&lt;/footer&gt;
-&lt;/article&gt;</code></pre>
+<pre><code class="language-html">&lt;article&gt;&lt;header&gt;&lt;h1&gt;Article Title&lt;/h1&gt;&lt;/header&gt;&lt;section&gt;&lt;p&gt;Content...&lt;/p&gt;&lt;/section&gt;&lt;footer&gt;&lt;button type&#61;&quot;submit&quot;&gt;Submit&lt;/button&gt;&lt;/footer&gt;&lt;/article&gt;</code></pre>
 <hr />
 </div><h3 id="2.-Accessibility-First"><a class="docs-heading-anchor" href="#2.-Accessibility-First">2. Accessibility First</a><a id="2.-Accessibility-First-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Accessibility-First" title="Permalink"></a></h3><p>Always include accessibility attributes:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -534,7 +477,6 @@ html = @render @button {
     &quot;data-form-id&quot; := &quot;user-form&quot;,
     &quot;data-confirm&quot; := &quot;true&quot;
 } &quot;Submit&quot;</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;button class&#61;&quot;btn btn-primary&quot; data-action&#61;&quot;submit-form&quot;
-  data-form-id&#61;&quot;user-form&quot; data-confirm&#61;&quot;true&quot;&gt;Submit&lt;/button&gt;</code></pre>
+<pre><code class="language-html">&lt;button class&#61;&quot;btn btn-primary&quot; data-action&#61;&quot;submit-form&quot; data-form-id&#61;&quot;user-form&quot; data-confirm&#61;&quot;true&quot;&gt;Submit&lt;/button&gt;</code></pre>
 <hr />
-</div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../components/">« Components</a><a class="docs-footer-nextpage" href="../rendering/">Rendering &amp; Performance »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 04:44">Wednesday 9 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../components/">« Components</a><a class="docs-footer-nextpage" href="../rendering/">Rendering &amp; Performance »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 04:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

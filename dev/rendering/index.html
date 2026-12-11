@@ -11,8 +11,7 @@ html2 = @render begin
     @h1 &quot;Title&quot;
     @p &quot;Paragraph&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;h1&gt;Title&lt;/h1&gt;
-&lt;p&gt;Paragraph&lt;/p&gt;</code></pre>
+<pre><code class="language-html">&lt;h1&gt;Title&lt;/h1&gt;&lt;p&gt;Paragraph&lt;/p&gt;</code></pre>
 <hr />
 </div><h3 id="Rendering-to-IO"><a class="docs-heading-anchor" href="#Rendering-to-IO">Rendering to IO</a><a id="Rendering-to-IO-1"></a><a class="docs-heading-anchor-permalink" href="#Rendering-to-IO" title="Permalink"></a></h3><p>Pass an <code>IO</code> as the first argument and the render writes through to it, with no string built along the way. That is what a server response or a file wants.</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -26,12 +25,7 @@ buffer = IOBuffer()
     end
 end
 result = String(take!(buffer))</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;h1&gt;Small Document&lt;/h1&gt;
-  &lt;p&gt;Paragraph 1&lt;/p&gt;
-  &lt;p&gt;Paragraph 2&lt;/p&gt;
-  &lt;p&gt;Paragraph 3&lt;/p&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;h1&gt;Small Document&lt;/h1&gt;&lt;p&gt;Paragraph 1&lt;/p&gt;&lt;p&gt;Paragraph 2&lt;/p&gt;&lt;p&gt;Paragraph 3&lt;/p&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Output-Type-Control"><a class="docs-heading-anchor" href="#Output-Type-Control">Output Type Control</a><a id="Output-Type-Control-1"></a><a class="docs-heading-anchor-permalink" href="#Output-Type-Control" title="Permalink"></a></h3><p>Specify the desired output type:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -61,12 +55,7 @@ result = String(take!(io))
 
 # The writes it makes are: &quot;&lt;article&gt;&quot;, &quot;&lt;h1&gt;&quot;, the escaped title,
 # &quot;&lt;/h1&gt;&quot;, and so on to the closing tag.</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;article&gt;
-  &lt;h1&gt;My Article&lt;/h1&gt;
-  &lt;p&gt;First paragraph.&lt;/p&gt;
-  &lt;p&gt;Second paragraph.&lt;/p&gt;
-  &lt;p&gt;Third paragraph.&lt;/p&gt;
-&lt;/article&gt;</code></pre>
+<pre><code class="language-html">&lt;article&gt;&lt;h1&gt;My Article&lt;/h1&gt;&lt;p&gt;First paragraph.&lt;/p&gt;&lt;p&gt;Second paragraph.&lt;/p&gt;&lt;p&gt;Third paragraph.&lt;/p&gt;&lt;/article&gt;</code></pre>
 <hr />
 </div><h3 id="Static-Structure-Becomes-Constants"><a class="docs-heading-anchor" href="#Static-Structure-Becomes-Constants">Static Structure Becomes Constants</a><a id="Static-Structure-Becomes-Constants-1"></a><a class="docs-heading-anchor-permalink" href="#Static-Structure-Becomes-Constants" title="Permalink"></a></h3><p>A tag name and the run of literal attributes that follows it are known while the macro expands, so they are merged into single string constants there. Rendering writes those constants out; the work left at run time is the interpolated values and the control flow around them.</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -90,14 +79,7 @@ end
 html = @render @static_heavy begin
     @p &quot;This is the dynamic content that goes in the slot.&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div class&#61;&quot;container&quot;&gt;
-  &lt;header class&#61;&quot;header&quot;&gt;
-    &lt;nav&gt;&lt;a href&#61;&quot;/&quot;&gt;Home&lt;/a&gt;&lt;a href&#61;&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/nav&gt;
-  &lt;/header&gt;
-  &lt;article class&#61;&quot;content&quot;&gt;
-    &lt;p&gt;This is the dynamic content that goes in the slot.&lt;/p&gt;
-  &lt;/article&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;container&quot;&gt;&lt;header class&#61;&quot;header&quot;&gt;&lt;nav&gt;&lt;a href&#61;&quot;/&quot;&gt;Home&lt;/a&gt;&lt;a href&#61;&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;article class&#61;&quot;content&quot;&gt;&lt;p&gt;This is the dynamic content that goes in the slot.&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h2 id="StreamingRender"><a class="docs-heading-anchor" href="#StreamingRender">StreamingRender</a><a id="StreamingRender-1"></a><a class="docs-heading-anchor-permalink" href="#StreamingRender" title="Permalink"></a></h2><p>For large documents or slow-loading content, use <code>StreamingRender</code> to send content as it becomes available.</p><h3 id="Basic-Streaming"><a class="docs-heading-anchor" href="#Basic-Streaming">Basic Streaming</a><a id="Basic-Streaming-1"></a><a class="docs-heading-anchor-permalink" href="#Basic-Streaming" title="Permalink"></a></h3><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -246,25 +228,7 @@ end
 @deftag macro two_column_layout end
 
 html = @render @two_column_layout {left_content, right_content}</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div class&#61;&quot;two-column&quot;&gt;
-  &lt;div class&#61;&quot;column-left&quot;&gt;
-    &lt;nav&gt;
-      &lt;h3&gt;Navigation&lt;/h3&gt;
-      &lt;ul&gt;
-        &lt;li&gt;&lt;a href&#61;&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href&#61;&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href&#61;&quot;/contact&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/nav&gt;
-  &lt;/div&gt;
-  &lt;div class&#61;&quot;column-right&quot;&gt;
-    &lt;article&gt;
-      &lt;h2&gt;Main Content&lt;/h2&gt;
-      &lt;p&gt;This is the main content area.&lt;/p&gt;
-      &lt;p&gt;It contains the primary information.&lt;/p&gt;
-    &lt;/article&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;two-column&quot;&gt;&lt;div class&#61;&quot;column-left&quot;&gt;&lt;nav&gt;&lt;h3&gt;Navigation&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href&#61;&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href&#61;&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href&#61;&quot;/contact&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;&lt;/div&gt;&lt;div class&#61;&quot;column-right&quot;&gt;&lt;article&gt;&lt;h2&gt;Main Content&lt;/h2&gt;&lt;p&gt;This is the main content area.&lt;/p&gt;&lt;p&gt;It contains the primary information.&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Loading-Data-During-a-Render"><a class="docs-heading-anchor" href="#Loading-Data-During-a-Render">Loading Data During a Render</a><a id="Loading-Data-During-a-Render-1"></a><a class="docs-heading-anchor-permalink" href="#Loading-Data-During-a-Render" title="Permalink"></a></h3><p>A component runs while the page renders. It can fetch what it needs at that point, and the caller does not have to prepare everything up front:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -307,24 +271,13 @@ end
 html1 = @render @lazy_section {
     data_loader = () -&gt; expensive_database_query()
 }</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div class&#61;&quot;lazy-load&quot;&gt;
-  &lt;div&gt;
-    &lt;h3&gt;Query Results&lt;/h3&gt;
-    &lt;ul&gt;
-      &lt;li&gt;Result 1&lt;/li&gt;
-      &lt;li&gt;Result 2&lt;/li&gt;
-      &lt;li&gt;Result 3&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;lazy-load&quot;&gt;&lt;div&gt;&lt;h3&gt;Query Results&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Result 1&lt;/li&gt;&lt;li&gt;Result 2&lt;/li&gt;&lt;li&gt;Result 3&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Example without data
 html2 = @render @lazy_section {
     data_loader = () -&gt; empty_query()
 }</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div class&#61;&quot;lazy-load&quot;&gt;
-  &lt;p&gt;No data available&lt;/p&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;lazy-load&quot;&gt;&lt;p&gt;No data available&lt;/p&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Progressive-Enhancement"><a class="docs-heading-anchor" href="#Progressive-Enhancement">Progressive Enhancement</a><a id="Progressive-Enhancement-1"></a><a class="docs-heading-anchor-permalink" href="#Progressive-Enhancement" title="Permalink"></a></h3><p>Render basic content first, enhance later:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -360,8 +313,7 @@ images = [
 ]
 
 html = @render @progressive_gallery {images}</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div
-  class&#61;&quot;gallery&quot;&gt;&lt;img src&#61;&quot;/thumb1.jpg&quot; data-full-src&#61;&quot;/full1.jpg&quot; loading&#61;&quot;lazy&quot; alt&#61;&quot;Image 1&quot;&gt;&lt;img src&#61;&quot;/thumb2.jpg&quot; data-full-src&#61;&quot;/full2.jpg&quot; loading&#61;&quot;lazy&quot; alt&#61;&quot;Image 2&quot;&gt;&lt;img src&#61;&quot;/thumb3.jpg&quot; data-full-src&#61;&quot;/full3.jpg&quot; loading&#61;&quot;lazy&quot; alt&#61;&quot;Image 3&quot;&gt;&lt;script&gt;// Progressively load full images
+<pre><code class="language-html">&lt;div class&#61;&quot;gallery&quot;&gt;&lt;img src&#61;&quot;/thumb1.jpg&quot; data-full-src&#61;&quot;/full1.jpg&quot; loading&#61;&quot;lazy&quot; alt&#61;&quot;Image 1&quot;&gt;&lt;img src&#61;&quot;/thumb2.jpg&quot; data-full-src&#61;&quot;/full2.jpg&quot; loading&#61;&quot;lazy&quot; alt&#61;&quot;Image 2&quot;&gt;&lt;img src&#61;&quot;/thumb3.jpg&quot; data-full-src&#61;&quot;/full3.jpg&quot; loading&#61;&quot;lazy&quot; alt&#61;&quot;Image 3&quot;&gt;&lt;script&gt;// Progressively load full images
 document.querySelectorAll&#40;&#39;&#91;data-full-src&#93;&#39;&#41;.forEach&#40;img &#61;&gt; &#123;
     // Load full size when visible
 &#125;&#41;;
@@ -404,17 +356,9 @@ end
 items = [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;]
 
 @render @good_list {items}</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;ul class&#61;&quot;static-class&quot;&gt;
-  &lt;li&gt;Apple&lt;/li&gt;
-  &lt;li&gt;Banana&lt;/li&gt;
-  &lt;li&gt;Cherry&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
+<pre><code class="language-html">&lt;ul class&#61;&quot;static-class&quot;&gt;&lt;li&gt;Apple&lt;/li&gt;&lt;li&gt;Banana&lt;/li&gt;&lt;li&gt;Cherry&lt;/li&gt;&lt;/ul&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs">@render @suboptimal_list {items}</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;ul class&#61;&quot;short-list&quot;&gt;
-  &lt;li class&#61;&quot;a-item&quot;&gt;Apple&lt;/li&gt;
-  &lt;li class&#61;&quot;other-item&quot;&gt;Banana&lt;/li&gt;
-  &lt;li class&#61;&quot;other-item&quot;&gt;Cherry&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
+<pre><code class="language-html">&lt;ul class&#61;&quot;short-list&quot;&gt;&lt;li class&#61;&quot;a-item&quot;&gt;Apple&lt;/li&gt;&lt;li class&#61;&quot;other-item&quot;&gt;Banana&lt;/li&gt;&lt;li class&#61;&quot;other-item&quot;&gt;Cherry&lt;/li&gt;&lt;/ul&gt;</code></pre>
 <hr />
-</div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../elements-attributes/">« Elements &amp; Attributes</a><a class="docs-footer-nextpage" href="../advanced-features/">Advanced Features »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 04:44">Wednesday 9 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../elements-attributes/">« Elements &amp; Attributes</a><a class="docs-footer-nextpage" href="../advanced-features/">Advanced Features »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 04:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

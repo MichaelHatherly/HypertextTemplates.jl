@@ -18,9 +18,7 @@ html = @render @div begin
 end
 
 # Note: Only one script tag appears!</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;script src&#61;&quot;https://code.jquery.com/jquery-3.6.0.min.js&quot;&gt;&lt;/script&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;script src&#61;&quot;https://code.jquery.com/jquery-3.6.0.min.js&quot;&gt;&lt;/script&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Common-Use-Cases"><a class="docs-heading-anchor" href="#Common-Use-Cases">Common Use Cases</a><a id="Common-Use-Cases-1"></a><a class="docs-heading-anchor-permalink" href="#Common-Use-Cases" title="Permalink"></a></h3><h4 id="CSS-Dependencies"><a class="docs-heading-anchor" href="#CSS-Dependencies">CSS Dependencies</a><a id="CSS-Dependencies-1"></a><a class="docs-heading-anchor-permalink" href="#CSS-Dependencies" title="Permalink"></a></h4><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -104,56 +102,11 @@ html = @render @div begin
 end
 
 # Note: initDataTable function defined once, but called twice</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;script&gt;
-  function initDataTable&#40;id&#41; &#123;
+<pre><code class="language-html">&lt;div&gt;&lt;script&gt;function initDataTable&#40;id&#41; &#123;
     // Initialize table sorting, filtering, etc.
-    console.log&#40;&quot;Initializing table:&quot;, id&#41;;
-  &#125;
-  &lt;/script&gt;
-  &lt;table id&#61;&quot;table1&quot;&gt;
-    &lt;thead&gt;
-      &lt;tr&gt;
-        &lt;th&gt;Name&lt;/th&gt;
-        &lt;th&gt;Value&lt;/th&gt;
-      &lt;/tr&gt;
-    &lt;/thead&gt;
-    &lt;tbody&gt;
-      &lt;tr&gt;
-        &lt;td&gt;A&lt;/td&gt;
-        &lt;td&gt;1&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;B&lt;/td&gt;
-        &lt;td&gt;2&lt;/td&gt;
-      &lt;/tr&gt;
-    &lt;/tbody&gt;
-  &lt;/table&gt;
-  &lt;script&gt;
-  initDataTable&#40;&quot;table1&quot;&#41;;
-  &lt;/script&gt;
-  &lt;table id&#61;&quot;table2&quot;&gt;
-    &lt;thead&gt;
-      &lt;tr&gt;
-        &lt;th&gt;Name&lt;/th&gt;
-        &lt;th&gt;Value&lt;/th&gt;
-      &lt;/tr&gt;
-    &lt;/thead&gt;
-    &lt;tbody&gt;
-      &lt;tr&gt;
-        &lt;td&gt;X&lt;/td&gt;
-        &lt;td&gt;10&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;td&gt;Y&lt;/td&gt;
-        &lt;td&gt;20&lt;/td&gt;
-      &lt;/tr&gt;
-    &lt;/tbody&gt;
-  &lt;/table&gt;
-  &lt;script&gt;
-  initDataTable&#40;&quot;table2&quot;&#41;;
-  &lt;/script&gt;
-&lt;/div&gt;</code></pre>
+    console.log&#40;&#39;Initializing table:&#39;, id&#41;;
+&#125;
+&lt;/script&gt;&lt;table id&#61;&quot;table1&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;script&gt;initDataTable&#40;&#39;table1&#39;&#41;;&lt;/script&gt;&lt;table id&#61;&quot;table2&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;X&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Y&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;script&gt;initDataTable&#40;&#39;table2&#39;&#41;;&lt;/script&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Scoping-Behavior"><a class="docs-heading-anchor" href="#Scoping-Behavior">Scoping Behavior</a><a id="Scoping-Behavior-1"></a><a class="docs-heading-anchor-permalink" href="#Scoping-Behavior" title="Permalink"></a></h3><p><code>@__once__</code> is scoped to the current render context:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -171,40 +124,20 @@ end
 html1 = @render @div begin
     @scoped_script
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;script&gt;
-  console.log&#40;&quot;Script loaded&quot;&#41;;
-  &lt;/script&gt;
-  &lt;p&gt;Component rendered&lt;/p&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;script&gt;console.log&#40;&#39;Script loaded&#39;&#41;;&lt;/script&gt;&lt;p&gt;Component rendered&lt;/p&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Second render - includes script again (different render context)
 html2 = @render @div begin
     @scoped_script
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;script&gt;
-  console.log&#40;&quot;Script loaded&quot;&#41;;
-  &lt;/script&gt;
-  &lt;p&gt;Component rendered&lt;/p&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;script&gt;console.log&#40;&#39;Script loaded&#39;&#41;;&lt;/script&gt;&lt;p&gt;Component rendered&lt;/p&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Within same render - deduplication works
 html3 = @render @div begin
     @section @scoped_script  # Included
     @section @scoped_script  # Skipped
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;section&gt;
-    &lt;script&gt;
-    console.log&#40;&quot;Script loaded&quot;&#41;;
-    &lt;/script&gt;
-    &lt;p&gt;Component rendered&lt;/p&gt;
-  &lt;/section&gt;
-  &lt;section&gt;
-    &lt;p&gt;Component rendered&lt;/p&gt;
-  &lt;/section&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;section&gt;&lt;script&gt;console.log&#40;&#39;Script loaded&#39;&#41;;&lt;/script&gt;&lt;p&gt;Component rendered&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;p&gt;Component rendered&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h2 id="The-@deftag-Macro"><a class="docs-heading-anchor" href="#The-@deftag-Macro">The <code>@deftag</code> Macro</a><a id="The-@deftag-Macro-1"></a><a class="docs-heading-anchor-permalink" href="#The-@deftag-Macro" title="Permalink"></a></h2><p>Create custom macros for components and elements for cleaner syntax.</p><h3 id="Basic-Definition"><a class="docs-heading-anchor" href="#Basic-Definition">Basic Definition</a><a id="Basic-Definition-1"></a><a class="docs-heading-anchor-permalink" href="#Basic-Definition" title="Permalink"></a></h3><p><code>@deftag</code> defines a macro that expands to the <code>@&lt;</code> call. A component or a custom element is then written the way <code>@div</code> and <code>@p</code> are, with <code>{}</code> props and a content block.</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -226,8 +159,7 @@ end
 html = @render @alert {type = &quot;warning&quot;, dismissible = true} begin
     @strong &quot;Warning!&quot; &quot; Something went wrong.&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div
-  class&#61;&quot;alert alert-warning&quot;&gt;&lt;strong&gt;Warning&#33; Something went wrong.&lt;/strong&gt;&lt;button class&#61;&quot;close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;alert alert-warning&quot;&gt;&lt;strong&gt;Warning&#33; Something went wrong.&lt;/strong&gt;&lt;button class&#61;&quot;close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Also works without dismissible
 html2 = @render @alert {type = &quot;info&quot;} &quot;This is an info message.&quot;</code></pre><div class="markdown"><hr />
@@ -252,10 +184,7 @@ html2 = @render @custom_card {variant = &quot;primary&quot;} begin
     @h3 &quot;Card Title&quot;
     @p &quot;Card content goes here&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;custom-card variant&#61;&quot;primary&quot;&gt;
-  &lt;h3&gt;Card Title&lt;/h3&gt;
-  &lt;p&gt;Card content goes here&lt;/p&gt;
-&lt;/custom-card&gt;</code></pre>
+<pre><code class="language-html">&lt;custom-card variant&#61;&quot;primary&quot;&gt;&lt;h3&gt;Card Title&lt;/h3&gt;&lt;p&gt;Card content goes here&lt;/p&gt;&lt;/custom-card&gt;</code></pre>
 <hr />
 </div><h3 id="Module-Scoped-Tags"><a class="docs-heading-anchor" href="#Module-Scoped-Tags">Module-Scoped Tags</a><a id="Module-Scoped-Tags-1"></a><a class="docs-heading-anchor-permalink" href="#Module-Scoped-Tags" title="Permalink"></a></h3><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -293,9 +222,7 @@ html = @render @div begin
 end
 # Equivalent to:
 # @h1 &quot;Welcome to &quot; @text name &quot; v&quot; @text version</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;h1&gt;Welcome to Julia v1.9&lt;/h1&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;h1&gt;Welcome to Julia v1.9&lt;/h1&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Expression-Interpolation"><a class="docs-heading-anchor" href="#Expression-Interpolation">Expression Interpolation</a><a id="Expression-Interpolation-1"></a><a class="docs-heading-anchor-permalink" href="#Expression-Interpolation" title="Permalink"></a></h3><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -307,11 +234,7 @@ html = @render @ul begin
         @li &quot;Item &quot; $i &quot;: &quot; $(uppercase(item))
     end
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;ul&gt;
-  &lt;li&gt;Item 1: APPLE&lt;/li&gt;
-  &lt;li&gt;Item 2: BANANA&lt;/li&gt;
-  &lt;li&gt;Item 3: CHERRY&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
+<pre><code class="language-html">&lt;ul&gt;&lt;li&gt;Item 1: APPLE&lt;/li&gt;&lt;li&gt;Item 2: BANANA&lt;/li&gt;&lt;li&gt;Item 3: CHERRY&lt;/li&gt;&lt;/ul&gt;</code></pre>
 <hr />
 </div><h3 id="Nested-Interpolation"><a class="docs-heading-anchor" href="#Nested-Interpolation">Nested Interpolation</a><a id="Nested-Interpolation-1"></a><a class="docs-heading-anchor-permalink" href="#Nested-Interpolation" title="Permalink"></a></h3><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -367,11 +290,7 @@ html = @render @div begin
     @message {type = &quot;warning&quot;, content = &quot;Disk space low&quot;}
     @message {type = &quot;info&quot;, content = &quot;Process completed&quot;}
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div&gt;
-  &lt;div class&#61;&quot;error&quot;&gt;&lt;strong&gt;Error: File not found&lt;/strong&gt;&lt;/div&gt;
-  &lt;div class&#61;&quot;warning&quot;&gt;&lt;strong&gt;Warning: Disk space low&lt;/strong&gt;&lt;/div&gt;
-  &lt;div class&#61;&quot;info&quot;&gt;&lt;strong&gt;Info: Process completed&lt;/strong&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div&gt;&lt;div class&#61;&quot;error&quot;&gt;&lt;strong&gt;Error: File not found&lt;/strong&gt;&lt;/div&gt;&lt;div class&#61;&quot;warning&quot;&gt;&lt;strong&gt;Warning: Disk space low&lt;/strong&gt;&lt;/div&gt;&lt;div class&#61;&quot;info&quot;&gt;&lt;strong&gt;Info: Process completed&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><h3 id="Polymorphic-Components"><a class="docs-heading-anchor" href="#Polymorphic-Components">Polymorphic Components</a><a id="Polymorphic-Components-1"></a><a class="docs-heading-anchor-permalink" href="#Polymorphic-Components" title="Permalink"></a></h3><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -389,19 +308,13 @@ html1 = @render @flexible_container {tag = section} begin
     @h1 &quot;Section Title&quot;
     @p &quot;Section content&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;section class&#61;&quot;container&quot;&gt;
-  &lt;h1&gt;Section Title&lt;/h1&gt;
-  &lt;p&gt;Section content&lt;/p&gt;
-&lt;/section&gt;</code></pre>
+<pre><code class="language-html">&lt;section class&#61;&quot;container&quot;&gt;&lt;h1&gt;Section Title&lt;/h1&gt;&lt;p&gt;Section content&lt;/p&gt;&lt;/section&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs">html2 = @render @flexible_container {tag = article, class_name = &quot;article-container&quot;} begin
     @h2 &quot;Article Title&quot;
     @p &quot;Article content&quot;
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;article class&#61;&quot;article-container&quot;&gt;
-  &lt;h2&gt;Article Title&lt;/h2&gt;
-  &lt;p&gt;Article content&lt;/p&gt;
-&lt;/article&gt;</code></pre>
+<pre><code class="language-html">&lt;article class&#61;&quot;article-container&quot;&gt;&lt;h2&gt;Article Title&lt;/h2&gt;&lt;p&gt;Article content&lt;/p&gt;&lt;/article&gt;</code></pre>
 <hr />
 </div><h3 id="Component-Maps"><a class="docs-heading-anchor" href="#Component-Maps">Component Maps</a><a id="Component-Maps-1"></a><a class="docs-heading-anchor-permalink" href="#Component-Maps" title="Permalink"></a></h3><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -456,14 +369,7 @@ html = @render @form begin
         ]
     }
 end</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;form&gt;
-  &lt;div
-    class&#61;&quot;form-field&quot;&gt;&lt;label for&#61;&quot;username&quot;&gt;Username:&lt;/label&gt;&lt;input type&#61;&quot;text&quot; name&#61;&quot;username&quot; id&#61;&quot;username&quot;&gt;&lt;/div&gt;
-  &lt;div
-    class&#61;&quot;form-field&quot;&gt;&lt;label for&#61;&quot;email&quot;&gt;Email:&lt;/label&gt;&lt;input type&#61;&quot;email&quot; name&#61;&quot;email&quot; id&#61;&quot;email&quot;&gt;&lt;/div&gt;
-  &lt;div
-    class&#61;&quot;form-field&quot;&gt;&lt;label for&#61;&quot;country&quot;&gt;Country:&lt;/label&gt;&lt;select name&#61;&quot;country&quot; id&#61;&quot;country&quot;&gt;&lt;option value&#61;&quot;us&quot;&gt;United States&lt;/option&gt;&lt;option value&#61;&quot;uk&quot;&gt;United Kingdom&lt;/option&gt;&lt;option value&#61;&quot;ca&quot;&gt;Canada&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
-&lt;/form&gt;</code></pre>
+<pre><code class="language-html">&lt;form&gt;&lt;div class&#61;&quot;form-field&quot;&gt;&lt;label for&#61;&quot;username&quot;&gt;Username:&lt;/label&gt;&lt;input type&#61;&quot;text&quot; name&#61;&quot;username&quot; id&#61;&quot;username&quot;&gt;&lt;/div&gt;&lt;div class&#61;&quot;form-field&quot;&gt;&lt;label for&#61;&quot;email&quot;&gt;Email:&lt;/label&gt;&lt;input type&#61;&quot;email&quot; name&#61;&quot;email&quot; id&#61;&quot;email&quot;&gt;&lt;/div&gt;&lt;div class&#61;&quot;form-field&quot;&gt;&lt;label for&#61;&quot;country&quot;&gt;Country:&lt;/label&gt;&lt;select name&#61;&quot;country&quot; id&#61;&quot;country&quot;&gt;&lt;option value&#61;&quot;us&quot;&gt;United States&lt;/option&gt;&lt;option value&#61;&quot;uk&quot;&gt;United Kingdom&lt;/option&gt;&lt;option value&#61;&quot;ca&quot;&gt;Canada&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/form&gt;</code></pre>
 <hr />
 </div><h2 id="Advanced-Patterns"><a class="docs-heading-anchor" href="#Advanced-Patterns">Advanced Patterns</a><a id="Advanced-Patterns-1"></a><a class="docs-heading-anchor-permalink" href="#Advanced-Patterns" title="Permalink"></a></h2><h3 id="Memoization"><a class="docs-heading-anchor" href="#Memoization">Memoization</a><a id="Memoization-1"></a><a class="docs-heading-anchor-permalink" href="#Memoization" title="Permalink"></a></h3><p>Cache expensive computations:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -562,11 +468,7 @@ html1 = @render @data_fetcher {
     render_error = error_comp,
     render_success = success_comp
 }</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;ul&gt;
-  &lt;li&gt;Alice&lt;/li&gt;
-  &lt;li&gt;Bob&lt;/li&gt;
-  &lt;li&gt;Charlie&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
+<pre><code class="language-html">&lt;ul&gt;&lt;li&gt;Alice&lt;/li&gt;&lt;li&gt;Bob&lt;/li&gt;&lt;li&gt;Charlie&lt;/li&gt;&lt;/ul&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Error case
 println(&quot;\nError case:&quot;)
@@ -625,29 +527,7 @@ post = (
 )
 
 html = @render @blog_layout {post}</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;&#33;DOCTYPE html&gt;
-&lt;html&gt;
-  &lt;head&gt;
-    &lt;title&gt;Understanding Julia Macros&lt;/title&gt;
-    &lt;meta name&#61;&quot;author&quot; content&#61;&quot;Jane Developer&quot;&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;header&gt;
-      &lt;nav&gt;&lt;a href&#61;&quot;/blog&quot;&gt;← Back to Blog&lt;/a&gt;&lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
-      &lt;article&gt;
-        &lt;h1&gt;Understanding Julia Macros&lt;/h1&gt;
-        &lt;div class&#61;&quot;content&quot;&gt;
-          &lt;p&gt;Julia macros are powerful metaprogramming tools...&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-    &lt;/main&gt;
-    &lt;footer&gt;
-      &lt;p&gt;Published: 2024-01-15&lt;/p&gt;
-    &lt;/footer&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+<pre><code class="language-html">&lt;&#33;DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;Understanding Julia Macros&lt;/title&gt;&lt;meta name&#61;&quot;author&quot; content&#61;&quot;Jane Developer&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;nav&gt;&lt;a href&#61;&quot;/blog&quot;&gt;← Back to Blog&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;main&gt;&lt;article&gt;&lt;h1&gt;Understanding Julia Macros&lt;/h1&gt;&lt;div class&#61;&quot;content&quot;&gt;&lt;p&gt;Julia macros are powerful metaprogramming tools...&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/main&gt;&lt;footer&gt;&lt;p&gt;Published: 2024-01-15&lt;/p&gt;&lt;/footer&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
 <hr />
 </div><h3 id="Lazy-Loading-Pattern"><a class="docs-heading-anchor" href="#Lazy-Loading-Pattern">Lazy Loading Pattern</a><a id="Lazy-Loading-Pattern-1"></a><a class="docs-heading-anchor-permalink" href="#Lazy-Loading-Pattern" title="Permalink"></a></h3><p>Load data on-demand during rendering:</p><pre><code class="language-julia hljs">using HypertextTemplates
 using HypertextTemplates.Elements
@@ -698,13 +578,7 @@ html1 = @render @lazy_data {
     cache_key = &quot;users&quot;,
     data_loader = () -&gt; fetch_users_from_db()
 }</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div class&#61;&quot;data-container&quot;&gt;
-  &lt;ul&gt;
-    &lt;li&gt;Alice &#40;ID: 1&#41;&lt;/li&gt;
-    &lt;li&gt;Bob &#40;ID: 2&#41;&lt;/li&gt;
-    &lt;li&gt;Charlie &#40;ID: 3&#41;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;data-container&quot;&gt;&lt;ul&gt;&lt;li&gt;Alice &#40;ID: 1&#41;&lt;/li&gt;&lt;li&gt;Bob &#40;ID: 2&#41;&lt;/li&gt;&lt;li&gt;Charlie &#40;ID: 3&#41;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</code></pre>
 <hr />
 </div><pre><code class="language-julia hljs"># Second render - uses cache
 println(&quot;\nSecond render:&quot;)
@@ -712,12 +586,6 @@ html2 = @render @lazy_data {
     cache_key = &quot;users&quot;,
     data_loader = () -&gt; fetch_users_from_db()
 }</code></pre><div class="markdown"><hr />
-<pre><code class="language-html">&lt;div class&#61;&quot;data-container&quot;&gt;
-  &lt;ul&gt;
-    &lt;li&gt;Alice &#40;ID: 1&#41;&lt;/li&gt;
-    &lt;li&gt;Bob &#40;ID: 2&#41;&lt;/li&gt;
-    &lt;li&gt;Charlie &#40;ID: 3&#41;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;div class&#61;&quot;data-container&quot;&gt;&lt;ul&gt;&lt;li&gt;Alice &#40;ID: 1&#41;&lt;/li&gt;&lt;li&gt;Bob &#40;ID: 2&#41;&lt;/li&gt;&lt;li&gt;Charlie &#40;ID: 3&#41;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</code></pre>
 <hr />
-</div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../rendering/">« Rendering &amp; Performance</a><a class="docs-footer-nextpage" href="../markdown-integration/">Markdown Integration »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 04:44">Wednesday 9 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../rendering/">« Rendering &amp; Performance</a><a class="docs-footer-nextpage" href="../markdown-integration/">Markdown Integration »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 11 December 2026 04:44">Friday 11 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
